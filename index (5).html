@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boostify – Социален растеж без усилия</title>
+  <meta name="description" content="Професионална платформа за покупка на реални Instagram, TikTok и YouTube последователи, харесвания и гледания. Мигновена доставка, безопасна система и премиум поддръжка.">
+  <!-- TailwindCSS Play CDN for rapid styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom variables and overrides -->
+  <style>
+    :root {
+      --bg-color: #0a0d23;
+      --primary: #4fc0e8;
+      --secondary: #7f5af0;
+      --highlight: #00ffcf;
+      --text-light: #e5e7ef;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-light);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Accent gradient used in hero */
+    .accent-gradient {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Card hover effect */
+    .card {
+      background-color: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+    /* FAQ accordion icons */
+    .faq-item summary::-webkit-details-marker {
+      display:none;
+    }
+    .faq-item summary::after {
+      content: '+';
+      float: right;
+      font-size: 1.25rem;
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+    /* Floating buttons */
+    #backToTop {
+      display: none;
+    }
+  </style>
+</head>
+<body class="text-sm leading-relaxed">
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black via-black/50 to-transparent backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="text-xl font-bold accent-gradient">Boostify</a>
+      <nav class="hidden md:flex space-x-6 uppercase text-xs tracking-widest">
+        <a href="#packages" class="hover:text-[var(--highlight)] transition-colors" data-i18n="navPackages">Пакети</a>
+        <a href="#how" class="hover:text-[var(--highlight)] transition-colors" data-i18n="navHow">Как работи</a>
+        <a href="#reviews" class="hover:text-[var(--highlight)] transition-colors" data-i18n="navReviews">Отзиви</a>
+        <a href="#faq" class="hover:text-[var(--highlight)] transition-colors" data-i18n="navFAQ">FAQ</a>
+        <a href="#contact" class="hover:text-[var(--highlight)] transition-colors" data-i18n="navContact">Контакти</a>
+      </nav>
+      <!-- Кошница и мобилен бутон -->
+      <div class="flex items-center space-x-4">
+        <!-- Икона на количка -->
+        <button id="cartBtn" aria-label="Количка" class="relative hidden md:inline-flex focus:outline-none">
+          <!-- Shopping cart icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"></path><circle cx="7" cy="21" r="1"></circle><circle cx="17" cy="21" r="1"></circle>
+          </svg>
+          <span id="cartCount" class="absolute -top-1 -right-2 bg-[var(--highlight)] text-black text-xs rounded-full px-1">0</span>
+        </button>
+        <!-- Mobile menu toggle -->
+        <button id="menuToggle" aria-label="Меню" class="md:hidden focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0d1330] px-6 py-6 border-t border-gray-700 space-y-4 text-lg">
+      <a href="#packages" class="block" data-i18n="navPackages">Пакети</a>
+      <a href="#how" class="block" data-i18n="navHow">Как работи</a>
+      <a href="#reviews" class="block" data-i18n="navReviews">Отзиви</a>
+      <a href="#faq" class="block" data-i18n="navFAQ">FAQ</a>
+      <a href="#contact" class="block" data-i18n="navContact">Контакти</a>
+    </div>
+  </header>
+  <!-- Hero Section -->
+  <section id="home" class="pt-28 pb-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+        <span data-i18n="heroLine1">Ускори растежа си</span><br>
+        <span class="accent-gradient" data-i18n="heroLine2">Реални последователи</span><br>
+        <span data-i18n="heroLine3">Мигновена доставка</span>
+      </h1>
+      <p class="text-base md:text-lg mb-10 max-w-2xl mx-auto text-gray-300">
+        <span data-i18n="heroDesc">Без риск, без усилия – Boostify ти осигурява органичен растеж в Instagram, TikTok и YouTube. Избери пакет, въведи потребителско име и наблюдавай как аудиторията ти се увеличава.</span>
+      </p>
+      <!-- Основен бутон за разглеждане на пакетите -->
+      <a href="#packages" class="inline-block px-8 py-3 bg-[var(--primary)] hover:bg-[var(--secondary)] text-black font-semibold rounded-full transition-colors">Разгледай пакетите</a>
+    </div>
+  </section>
+  <!-- Trusted Section -->
+  <section class="py-12">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-6" data-i18n="trustedTitle">Над 10,000+ доволни клиенти</h2>
+      <p class="text-gray-400 mb-10" data-i18n="trustedDesc">Нашата услуга е използвана от инфлуенсъри, бизнеси и креативни личности по целия свят. Присъедини се към тях и ти.</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <p class="text-4xl font-extrabold accent-gradient">4.9/5</p>
+          <p class="text-gray-400" data-i18n="avgRating">Среден рейтинг</p>
+        </div>
+        <div>
+          <p class="text-4xl font-extrabold accent-gradient">1M+</p>
+          <p class="text-gray-400" data-i18n="followersDelivered">Доставени последователи</p>
+        </div>
+        <div>
+          <p class="text-4xl font-extrabold accent-gradient">12K+</p>
+          <p class="text-gray-400" data-i18n="ordersProcessed">Обработени поръчки</p>
+        </div>
+        <div>
+          <p class="text-4xl font-extrabold accent-gradient">24/7</p>
+          <p class="text-gray-400" data-i18n="support">Поддръжка</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Packages Section -->
+  <section id="packages" class="py-20 bg-[#0d1330]">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-center text-4xl font-extrabold mb-8" data-i18n="packagesTitle">Пакети &amp; Цени</h2>
+      <!-- Tabs -->
+      <div class="flex flex-wrap justify-center space-x-3 mb-10">
+        <button class="filter-btn px-4 py-2 rounded-full border border-[var(--primary)] text-sm mb-2 active" data-category="instagram">Instagram</button>
+        <button class="filter-btn px-4 py-2 rounded-full border border-[var(--primary)] text-sm mb-2" data-category="tiktok">TikTok</button>
+        <button class="filter-btn px-4 py-2 rounded-full border border-[var(--primary)] text-sm mb-2" data-category="youtube">YouTube</button>
+        <button class="filter-btn px-4 py-2 rounded-full border border-[var(--primary)] text-sm mb-2" data-category="likes">Likes</button>
+        <button class="filter-btn px-4 py-2 rounded-full border border-[var(--primary)] text-sm mb-2" data-category="views">Views</button>
+        <button class="filter-btn px-4 py-2 rounded-full border border-[var(--primary)] text-sm mb-2" data-category="comments">Comments</button>
+      </div>
+      <!-- Grid of packages -->
+      <div id="packageGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+  <!-- How It Works -->
+  <section id="how" class="py-20">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-extrabold mb-10" data-i18n="howTitle">Как работи</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="card p-6">
+          <div class="mb-4 text-4xl text-[var(--primary)]">
+            <!-- Icon: shopping-cart -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"></path><circle cx="7" cy="21" r="1"></circle><circle cx="17" cy="21" r="1"></circle></svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2" data-i18n="step1Title">1. Избери пакет</h3>
+          <p class="text-gray-400" data-i18n="step1Desc">Прегледай нашите оферти и избери най-подходящия за теб.</p>
+        </div>
+        <div class="card p-6">
+          <div class="mb-4 text-4xl text-[var(--primary)]">
+            <!-- Icon: user -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 15c1.657 0 3.239.268 4.68.763M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2" data-i18n="step2Title">2. Въведи потребителско име</h3>
+          <p class="text-gray-400" data-i18n="step2Desc">Не изискваме парола. Само дай линк или потребителско име.</p>
+        </div>
+        <div class="card p-6">
+          <div class="mb-4 text-4xl text-[var(--primary)]">
+            <!-- Icon: credit-card -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M3 11h18M3 15h18V7a2 2 0 00-2-2H5a2 2 0 00-2 2v8z"></path></svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2" data-i18n="step3Title">3. Плати сигурно</h3>
+          <p class="text-gray-400" data-i18n="step3Desc">Използваме защитени плащания: карта, Revolut, PayPal, крипто.</p>
+        </div>
+        <div class="card p-6">
+          <div class="mb-4 text-4xl text-[var(--primary)]">
+            <!-- Icon: trending-up -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17l6-6 4 4 8-8M14 9h7v7" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2" data-i18n="step4Title">4. Гледай как расте</h3>
+          <p class="text-gray-400" data-i18n="step4Desc">След плащане доставката започва автоматично. Следи прогреса в реално време.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Reviews Section -->
+  <section id="reviews" class="py-20 bg-[#0d1330]">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-extrabold mb-10" data-i18n="reviewsTitle">Отзиви</h2>
+      <div id="testimonialCarousel" class="relative overflow-x-auto whitespace-nowrap scroll-smooth">
+        <!-- Testimonials will be inserted via JS -->
+      </div>
+      <div class="mt-6 flex items-center justify-center space-x-2">
+        <button id="prevReview" class="p-2 bg-[var(--primary)] text-black rounded-full">←</button>
+        <button id="nextReview" class="p-2 bg-[var(--primary)] text-black rounded-full">→</button>
+      </div>
+    </div>
+  </section>
+  <!-- FAQ Section -->
+  <section id="faq" class="py-20">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-center text-4xl font-extrabold mb-10" data-i18n="faqTitle">Често задавани въпроси</h2>
+      <div class="space-y-4">
+        <details class="faq-item p-4 rounded-lg bg-[#0d1330] border border-gray-700">
+          <summary class="cursor-pointer font-medium">Безопасно ли е да купувам последователи?</summary>
+          <p class="mt-2 text-gray-400">Да! Използваме сигурни доставчици и не изискваме парола. Вашият акаунт остава напълно защитен.</p>
+        </details>
+        <details class="faq-item p-4 rounded-lg bg-[#0d1330] border border-gray-700">
+          <summary class="cursor-pointer font-medium">Колко време отнема доставката?</summary>
+          <p class="mt-2 text-gray-400">Поръчките се изпълняват мигновено след плащане. Обикновено първите резултати се виждат в рамките на минути, а пълното завършване може да отнеме до 24 часа в зависимост от пакета.</p>
+        </details>
+        <details class="faq-item p-4 rounded-lg bg-[#0d1330] border border-gray-700">
+          <summary class="cursor-pointer font-medium">Ще паднат ли последователите?</summary>
+          <p class="mt-2 text-gray-400">Предлагаме високо качество на услугата и минимални спадове. При евентуална загуба предлагаме безплатни заместители в рамките на гаранционния период.</p>
+        </details>
+        <details class="faq-item p-4 rounded-lg bg-[#0d1330] border border-gray-700">
+          <summary class="cursor-pointer font-medium">Мога ли да поръчам няколко пъти?</summary>
+          <p class="mt-2 text-gray-400">Да. Можете да правите нови поръчки по всяко време. Ако използвате няколко поръчки за един акаунт, те ще се изпълняват последователно, за да се гарантира естествен растеж.</p>
+        </details>
+        <details class="faq-item p-4 rounded-lg bg-[#0d1330] border border-gray-700">
+          <summary class="cursor-pointer font-medium">Какви методи на плащане приемате?</summary>
+          <p class="mt-2 text-gray-400">Приемаме плащане с карта, Revolut, PayPal и популярни криптовалути (BTC, USDT). Скоро ще добавим и ePay.</p>
+        </details>
+        <details class="faq-item p-4 rounded-lg bg-[#0d1330] border border-gray-700">
+          <summary class="cursor-pointer font-medium">Предлагате ли тестови пакети?</summary>
+          <p class="mt-2 text-gray-400">В момента не предлагаме безплатни тестови пакети. Можете обаче да започнете с най-малките ни и изгодни опции, за да се уверите в качеството на услугата.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-[#0d1330]">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-4xl font-extrabold text-center mb-8" data-i18n="contactTitle">Свържи се с нас</h2>
+      <form class="space-y-6 max-w-lg mx-auto">
+        <div>
+          <label for="name" class="block mb-2 text-sm font-medium" data-i18n="nameLabel">Име</label>
+          <input type="text" id="name" class="w-full p-3 rounded-lg bg-[#101840] border border-gray-700" placeholder="Въведи своето име" required />
+        </div>
+        <div>
+          <label for="email" class="block mb-2 text-sm font-medium" data-i18n="emailLabel">Имейл</label>
+          <input type="email" id="email" class="w-full p-3 rounded-lg bg-[#101840] border border-gray-700" placeholder="example@domain.com" required />
+        </div>
+        <div>
+          <label for="message" class="block mb-2 text-sm font-medium" data-i18n="messageLabel">Съобщение</label>
+          <textarea id="message" class="w-full p-3 rounded-lg bg-[#101840] border border-gray-700" rows="4" placeholder="Как можем да помогнем?" required></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 bg-[var(--primary)] hover:bg-[var(--secondary)] text-black font-semibold rounded-lg transition-colors" data-i18n="sendButton">Изпрати</button>
+      </form>
+      <div class="mt-8 text-center text-gray-400">
+        <span data-i18n="telegramText">Или ни пиши в Telegram:</span> <a href="#" class="text-[var(--primary)] underline">@BoostifySupport</a>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer class="py-10 text-center text-gray-500 text-sm">
+    <p data-i18n="footerCopy">&copy; 2026 Boostify. Всички права запазени.</p>
+    <p class="mt-2" data-i18n="footerDisclaimer">Сайтът е за примерни цели и не продава реални услуги.</p>
+  </footer>
+  <!-- Promo Banner (Countdown) -->
+  <div id="promoBanner" class="hidden fixed top-16 inset-x-0 z-40 bg-[var(--secondary)] text-black py-2 px-4 flex flex-wrap items-center justify-center space-x-4 text-sm md:text-base">
+    <span class="font-semibold" data-i18n="promoLabel">-30% Промоция завършва след</span>
+    <span id="countdownTimer" class="font-mono"></span>
+    <a href="#packages" class="underline font-semibold" data-i18n="promoLink">Вземи сега</a>
+  </div>
+  <!-- Фиксирани бутони: чат и връщане към началото -->
+  <button id="chatButton" aria-label="Чат" class="fixed bottom-16 right-4 md:bottom-20 md:right-6 p-4 bg-[var(--secondary)] hover:bg-[var(--primary)] text-black rounded-full shadow-lg z-40">
+    <!-- Chat icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v11a2 2 0 01-2 2H7l-4 4V10a2 2 0 012-2h2m14 0V4a2 2 0 00-2-2H7a2 2 0 00-2 2v4m14 0H7"></path>
+    </svg>
+  </button>
+  <button id="backToTop" aria-label="Върни се горе" class="fixed bottom-4 right-4 md:bottom-6 md:right-6 p-3 bg-[var(--secondary)] hover:bg-[var(--primary)] text-black rounded-full shadow-lg z-40">▲</button>
+  <!-- Модал за поръчка (ще се показва при избор на пакет) -->
+  <div id="orderModal" class="fixed inset-0 bg-black/80 flex items-center justify-center hidden z-50">
+    <div class="bg-[#101840] border border-gray-700 rounded-lg max-w-md w-full mx-4 p-6 text-center relative">
+      <button id="orderCloseBtn" class="absolute top-3 right-3 text-gray-400 hover:text-white">
+        ✕
+      </button>
+      <h3 id="orderTitle" class="text-2xl font-bold mb-4">Поръчка</h3>
+      <p id="orderDesc" class="text-gray-400 mb-6">Попълни информацията за поръчка.</p>
+      <div class="space-y-4 text-left">
+        <div>
+          <label for="orderUsername" class="block mb-1 text-sm font-medium">Потребителско име / линк</label>
+          <input type="text" id="orderUsername" class="w-full p-3 rounded-lg bg-[#101840] border border-gray-700" placeholder="@username" required />
+        </div>
+        <div>
+          <label for="orderContact" class="block mb-1 text-sm font-medium">Контакт (имейл или Telegram)</label>
+          <input type="text" id="orderContact" class="w-full p-3 rounded-lg bg-[#101840] border border-gray-700" placeholder="example@domain.com" required />
+        </div>
+        <div>
+          <label for="orderPayment" class="block mb-1 text-sm font-medium">Метод на плащане</label>
+          <select id="orderPayment" class="w-full p-3 rounded-lg bg-[#101840] border border-gray-700">
+            <option value="Карта">Карта</option>
+            <option value="Revolut">Revolut</option>
+            <option value="PayPal">PayPal</option>
+            <option value="Крипто">Крипто</option>
+          </select>
+        </div>
+      </div>
+      <button id="placeOrderBtn" class="w-full mt-6 py-3 bg-[var(--primary)] hover:bg-[var(--secondary)] text-black font-semibold rounded-full">Поръчай</button>
+      <button id="orderCancelBtn" class="w-full mt-3 py-2 text-gray-400 hover:text-white">Откажи</button>
+    </div>
+  </div>
+  <!-- Script for dynamic content -->
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Package data
+    const packages = [
+      { platform: 'instagram', title: '100 последователи', price: '1.49 лв', popular: false },
+      { platform: 'instagram', title: '500 последователи', price: '5.99 лв', popular: false },
+      { platform: 'instagram', title: '1000 последователи', price: '9.99 лв', popular: true },
+      { platform: 'instagram', title: '5000 последователи', price: '34.99 лв', popular: false },
+      { platform: 'instagram', title: 'Premium последователи', price: 'По договаряне', popular: false },
+      { platform: 'tiktok', title: '100 последователи', price: '1.49 лв', popular: false },
+      { platform: 'tiktok', title: '500 последователи', price: '5.99 лв', popular: false },
+      { platform: 'tiktok', title: '1000 последователи', price: '9.99 лв', popular: true },
+      { platform: 'tiktok', title: '5000 последователи', price: '34.99 лв', popular: false },
+      { platform: 'tiktok', title: 'Premium последователи', price: 'По договаряне', popular: false },
+      { platform: 'youtube', title: '100 абоната', price: '1.99 лв', popular: false },
+      { platform: 'youtube', title: '500 абоната', price: '7.99 лв', popular: false },
+      { platform: 'youtube', title: '1000 абоната', price: '14.99 лв', popular: true },
+      { platform: 'youtube', title: '5000 абоната', price: '59.99 лв', popular: false },
+      { platform: 'youtube', title: 'Premium абонати', price: 'По договаряне', popular: false },
+      { platform: 'likes', title: '100 харесвания', price: '0.99 лв', popular: false },
+      { platform: 'likes', title: '500 харесвания', price: '4.49 лв', popular: false },
+      { platform: 'likes', title: '1000 харесвания', price: '7.99 лв', popular: true },
+      { platform: 'likes', title: '5000 харесвания', price: '29.99 лв', popular: false },
+      { platform: 'views', title: '1000 гледания', price: '1.99 лв', popular: false },
+      { platform: 'views', title: '5000 гледания', price: '7.99 лв', popular: false },
+      { platform: 'views', title: '10 000 гледания', price: '14.99 лв', popular: true },
+      { platform: 'views', title: '100 000 гледания', price: '79.99 лв', popular: false },
+      { platform: 'comments', title: '10 коментара', price: '2.99 лв', popular: false },
+      { platform: 'comments', title: '50 коментара', price: '12.99 лв', popular: false },
+      { platform: 'comments', title: '100 коментара', price: '19.99 лв', popular: true },
+      { platform: 'comments', title: '500 коментара', price: '89.99 лв', popular: false },
+    ];
+    const packageGrid = document.getElementById('packageGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    function renderPackages(category) {
+      packageGrid.innerHTML = '';
+      const filtered = packages.filter(p => p.platform === category);
+      filtered.forEach(pkg => {
+        const card = document.createElement('div');
+        card.className = 'card p-6 flex flex-col justify-between relative';
+        const popularBadge = pkg.popular ? '<span class="absolute top-2 right-2 bg-[var(--highlight)] text-black px-2 py-1 text-xs rounded-full">Най-популярен</span>' : '';
+        // Създаваме HTML за картата с няколко бутона
+        const buttonsHTML = `
+          <div class="mt-4 flex flex-col space-y-2">
+            <button class="py-2 bg-[var(--primary)] hover:bg-[var(--secondary)] text-black font-medium rounded-full buy-btn" data-title="${pkg.title}" data-price="${pkg.price}" data-category="${category}">Купи сега</button>
+            <button class="py-2 bg-[#1d2c5b] hover:bg-[#24356d] text-white font-medium rounded-full add-btn" data-title="${pkg.title}" data-price="${pkg.price}" data-category="${category}">Добави в количката</button>
+            <button class="py-2 bg-[#1d2c5b] hover:bg-[#24356d] text-white font-medium rounded-full share-btn" data-title="${pkg.title}" data-price="${pkg.price}" data-category="${category}">Сподели</button>
+          </div>`;
+        card.innerHTML = `${popularBadge}<h3 class="text-xl font-semibold mb-1">${pkg.title}</h3><p class="text-3xl font-bold accent-gradient mb-2">${pkg.price}</p>${buttonsHTML}`;
+        packageGrid.appendChild(card);
+      });
+    }
+    // initial render
+    renderPackages('instagram');
+    // filter buttons
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active', 'bg-[var(--primary)]', 'text-black'));
+        btn.classList.add('active', 'bg-[var(--primary)]', 'text-black');
+        renderPackages(btn.getAttribute('data-category'));
+      });
+    });
+    // Testimonials data
+    const testimonials = [
+      { name: 'Мария', text: 'Услугата е невероятна! Получих 1000 последователя за по-малко от час и бизнесът ми излетя.', rating: 5 },
+      { name: 'Иван', text: 'Съмнявах се, но всичко работи отлично. Отлична комуникация и реални хора.', rating: 5 },
+      { name: 'София', text: 'Поръчах няколко пъти и резултатът е винаги отличен. Препоръчвам!', rating: 4.8 },
+      { name: 'Николай', text: 'Доставката беше супер бърза и качествена. Ще използвам пак.', rating: 5 },
+      { name: 'Деница', text: 'Имах въпроси и поддръжката беше много учтива. Благодарности!', rating: 4.9 },
+      { name: 'Георги', text: 'Пакетите са на много добра цена и с реални хора. Отлично!', rating: 5 },
+    ];
+    const carousel = document.getElementById('testimonialCarousel');
+    testimonials.forEach((t, index) => {
+      const container = document.createElement('div');
+      container.className = 'inline-block w-72 sm:w-80 mx-3 card p-6 align-top';
+      // stars
+      let stars = '';
+      const fullStars = Math.floor(t.rating);
+      for (let i = 0; i < fullStars; i++) stars += '★';
+      if (t.rating - fullStars > 0) stars += '☆';
+      container.innerHTML = `<p class="mb-4">“${t.text}”</p><div class="font-bold mb-2">${t.name}</div><div class="text-yellow-400 text-lg">${stars}</div>`;
+      carousel.appendChild(container);
+    });
+    // Carousel navigation
+    const prevBtn = document.getElementById('prevReview');
+    const nextBtn = document.getElementById('nextReview');
+    let scrollAmount = 0;
+    const cardWidth = 320; // approximate width
+    nextBtn.addEventListener('click', () => {
+      carousel.scrollBy({ left: cardWidth, behavior: 'smooth' });
+    });
+    prevBtn.addEventListener('click', () => {
+      carousel.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+    });
+
+    /* Promo banner countdown */
+    const promoBanner = document.getElementById('promoBanner');
+    const countdownTimer = document.getElementById('countdownTimer');
+    function updateCountdown() {
+      const now = new Date();
+      // Compute midnight of current day in user's locale (approximate Europe/Sofia)
+      const midnight = new Date(now);
+      midnight.setHours(23, 59, 59, 999);
+      const diff = midnight - now;
+      if (diff <= 0) {
+        countdownTimer.textContent = '00:00:00';
+      } else {
+        const hours = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0');
+        const minutes = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+        const seconds = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+        countdownTimer.textContent = `${hours}:${minutes}:${seconds}`;
+      }
+    }
+    // Show promo banner and start countdown
+    promoBanner.classList.remove('hidden');
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* Поръчка – модал и изпращане на имейл */
+    const orderModal = document.getElementById('orderModal');
+    const orderCloseBtn = document.getElementById('orderCloseBtn');
+    const orderCancelBtn = document.getElementById('orderCancelBtn');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+    const orderTitleEl = document.getElementById('orderTitle');
+    const orderDescEl = document.getElementById('orderDesc');
+    const orderUsername = document.getElementById('orderUsername');
+    const orderContact = document.getElementById('orderContact');
+    const orderPayment = document.getElementById('orderPayment');
+
+    let selectedPackage = {title: '', price: '', category: ''};
+    function openOrderModal(pkg) {
+      selectedPackage = pkg;
+      orderTitleEl.textContent = pkg.title;
+      orderDescEl.textContent = `Избран пакет: ${pkg.title} – ${pkg.price}`;
+      orderUsername.value = '';
+      orderContact.value = '';
+      orderPayment.value = 'Карта';
+      orderModal.classList.remove('hidden');
+    }
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+    }
+    orderCloseBtn.addEventListener('click', closeOrderModal);
+    orderCancelBtn.addEventListener('click', closeOrderModal);
+    // Изпращане на поръчка – създава mailto линк
+    placeOrderBtn.addEventListener('click', () => {
+      const usernameVal = orderUsername.value.trim();
+      const contactVal = orderContact.value.trim();
+      const paymentVal = orderPayment.value;
+      if (!usernameVal || !contactVal) {
+        alert('Моля, попълнете всички полета.');
+        return;
+      }
+      const subject = encodeURIComponent('Нова поръчка – ' + selectedPackage.title);
+      const body = encodeURIComponent(
+        `Категория: ${selectedPackage.category}\n` +
+        `Пакет: ${selectedPackage.title} – ${selectedPackage.price}\n` +
+        `Потребител: ${usernameVal}\n` +
+        `Контакт: ${contactVal}\n` +
+        `Метод на плащане: ${paymentVal}`
+      );
+      const mailtoLink = `mailto:arabictrap23@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = mailtoLink;
+      closeOrderModal();
+    });
+
+    /* Кошница – добавяне и брояч */
+    const cartBtn = document.getElementById('cartBtn');
+    const cartCountEl = document.getElementById('cartCount');
+    let cartCount = 0;
+    function updateCartCount() {
+      cartCountEl.textContent = cartCount;
+    }
+
+    /* Обработване на клик върху пакетите */
+    packageGrid.addEventListener('click', (e) => {
+      const buyBtn = e.target.closest('.buy-btn');
+      const addBtn = e.target.closest('.add-btn');
+      const shareBtn = e.target.closest('.share-btn');
+      if (buyBtn) {
+        const pkg = {
+          title: buyBtn.dataset.title,
+          price: buyBtn.dataset.price,
+          category: buyBtn.dataset.category
+        };
+        openOrderModal(pkg);
+      } else if (addBtn) {
+        cartCount++;
+        updateCartCount();
+        alert('Пакетът беше добавен в количката.');
+      } else if (shareBtn) {
+        const shareText = `Виж този пакет: ${shareBtn.dataset.title} – ${shareBtn.dataset.price}`;
+        if (navigator.share) {
+          navigator.share({ title: 'Boostify', text: shareText, url: window.location.href });
+        } else {
+          navigator.clipboard.writeText(`${shareText} ${window.location.href}`);
+          alert('Линкът беше копиран в клипборда.');
+        }
+      }
+    });
+
+    /* Back to top и чат бутон */
+    const backToTopBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopBtn.style.display = 'block';
+      } else {
+        backToTopBtn.style.display = 'none';
+      }
+    });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Chat button scrolls to contact section
+    const chatButton = document.getElementById('chatButton');
+    chatButton.addEventListener('click', () => {
+      const contactSection = document.getElementById('contact');
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+  </script>
+</body>
+</html>
